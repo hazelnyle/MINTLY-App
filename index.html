@@ -22,13 +22,14 @@ h1,h2,h3{margin:0 0 10px}h1{font-size:25px}h2{font-size:18px}h3{font-size:15px}
 form .actions{margin-top:15px}.notice{padding:10px 12px;border-radius:12px;background:var(--pale);font-size:13px;margin:12px 0}.notice.warn{background:#fff2df;color:#815b25}.notice.err{background:#f8e9e6;color:var(--red)}
 .auth{max-width:420px;margin:7vh auto}.spacebar{display:flex;gap:8px;align-items:center}.spacebar select{max-width:230px}
 @media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:17px 13px 90px}.top{align-items:flex-start}.spacebar{flex-direction:column;align-items:flex-end}.spacebar select{max-width:170px}}
+.paybox{background:var(--pale);border-radius:12px;padding:12px;margin:10px 0}.paybox b{word-break:break-all}
 .due-status{color:var(--green);font-weight:650}.due-overdue{color:var(--red);font-weight:700}button:disabled{opacity:.65;cursor:wait}
 </style>
 <link rel="stylesheet" href="styles.css?v=premium-1">
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div><div class="brand">MINTLY</div><div class="sub">A little more clarity, every day.</div></div><div id="accountTop" class="hidden"><div class="spacebar"><select id="spaceSelect" aria-label="Choose space"></select><button class="secondary" id="signOut">Sign out</button></div><div class="small" id="syncState" style="text-align:right;margin-top:5px">Not connected</div></div></div>
+  <div class="top"><div><div class="brand">MINTLY</div><div class="sub">A little more clarity, every day.</div></div><div id="accountTop" class="hidden"><div class="spacebar"><select id="spaceSelect" aria-label="Choose space"></select><button class="secondary" id="pricingBtn" type="button">Pricing</button><button class="secondary" id="signOut">Sign out</button></div><div class="small" id="syncState" style="text-align:right;margin-top:5px">Not connected</div></div></div>
   <section id="auth" class="panel auth">
     <h1>Welcome to MINTLY</h1><p class="sub">Sign in or create your account to keep your information safely synced.</p>
     <div class="tabs"><button class="active" id="loginMode">Sign in</button><button id="signupMode">Create account</button></div>
@@ -40,6 +41,7 @@ form .actions{margin-top:15px}.notice{padding:10px 12px;border-radius:12px;backg
     <form id="authForm"><label>Email</label><input id="email" type="email" required autocomplete="email"><label>Password</label><input id="password" type="password" minlength="8" required autocomplete="current-password"><div class="actions"><button id="authSubmit">Sign in</button></div></form>
     <div id="authMsg" class="small"></div>
   </section>
+  <section id="paywall" class="panel hidden"></section>
   <main id="app" class="hidden">
     <div class="row"><div><h1 id="hello">Your overview</h1><div class="sub" id="spaceDescription">Your space</div></div><button class="secondary" id="newHousehold">+ New household</button></div>
     <div class="notice" id="privacyNote">Personal space: only you can access this information.</div>
@@ -73,5 +75,5 @@ form .actions{margin-top:15px}.notice{padding:10px 12px;border-radius:12px;backg
   </main>
   <div id="toast" class="small" role="status"></div>
 </div>
-<script type="module" src="app.js?v=social-signin-restored-1"></script>
+<script type="module" src="app.js?v=paywall-1"></script>
 </body></html>

@@ -1,6 +1,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+import { applyGate, initPaywall } from "./paywall.js";
 
 const configured =
   SUPABASE_URL.startsWith("https://") &&
@@ -1006,6 +1007,8 @@ async function start(u) {
   $("auth").classList.add("hidden");
   $("app").classList.remove("hidden");
   $("accountTop").classList.remove("hidden");
+  initPaywall(supabase);
+  applyGate(u);
 
   try {
     await loadRates();
