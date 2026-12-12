@@ -3,7 +3,7 @@
 const WA = "923009560955";
 const TRIAL_DAYS = 14;
 const PLANS = { monthly: { label: "$2 / month", price: 2, name: "monthly" }, yearly: { label: "$20 / year", price: 20, name: "yearly" } };
-const METHODS = { skrill: ["Skrill email", atob("SGF6ZWwuTnlsZUBnbWFpbC5jb20=")], easypaisa: ["Easypaisa account (IBAN)", atob("UEsxN1RNRkIwMDAwMDAwMDYxMjg0MDQ5")] };
+const METHODS = { skrill: ["Skrill email", atob("SGF6ZWwuTnlsZUBnbWFpbC5jb20=")], easypaisa: ["Easypaisa account (IBAN)", atob("UEsxN1RNRkIwMDAwMDAwMDYxMjg0MDQ5")], remitly: ["Remitly payment link (US, Canada or UK payers)", "https://remit.ly/pay/hazelnylem9427"] };
 const $ = id => document.getElementById(id);
 let sb = null, current = null, subRow = null, claims = [], plan = "monthly", method = "skrill", note = "";
 
@@ -59,7 +59,7 @@ function render() {
   box.append(el("label", null, "1. Plan"));
   box.append(chips(Object.entries(PLANS).map(([id, p]) => [id, p.label]), plan, id => { plan = id; render(); }));
   box.append(el("label", null, "2. Pay with"));
-  box.append(chips(Object.entries(METHODS).map(([id, m]) => [id, id === "skrill" ? "Skrill" : "Easypaisa"]), method, id => { method = id; render(); }));
+  box.append(chips(Object.entries(METHODS).map(([id, m]) => [id, ({ skrill: "Skrill", easypaisa: "Easypaisa", remitly: "Remitly" })[id]]), method, id => { method = id; render(); }));
 
   const m = METHODS[method], row = el("div", "paybox");
   row.append(el("div", "small", "Send $" + PLANS[plan].price + " (" + plan + ") to " + m[0]));
@@ -73,6 +73,7 @@ function render() {
   box.append(row);
   if (method === "easypaisa") box.append(el("p", "small", "For Easypaisa, the equivalent in rupees will be deducted. Amount may vary according to the rate and bank charges."));
 
+  if (method === "remitly") box.append(el("p", "small", "Open the link in Remitly and pay in your own currency. Then add the reference Remitly shows after paying."));
   box.append(el("label", null, "3. Payment reference"));
   const input = el("input"); input.id = "payRef"; input.maxLength = 120; input.autocomplete = "off";
   input.placeholder = "Transaction ID, or the name or number you paid from"; input.value = note;

@@ -11,7 +11,7 @@ create table if not exists public.payment_claims (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   plan text not null check (plan in ('monthly','yearly')),
-  method text not null check (method in ('skrill','easypaisa')),
+  method text not null check (method in ('skrill','easypaisa','remitly')),
   reference text not null check (char_length(reference) between 3 and 120),
   status text not null default 'pending' check (status in ('pending','approved','rejected')),
   created_at timestamptz not null default now(),
